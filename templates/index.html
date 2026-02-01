@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Food Waste Tracker</title>
+</head>
+<body>
+<h2>Food Waste Entry</h2>
+
+<form method="GET">
+  Date: <input type="date" name="date" value="{{selected_date}}">
+  <button>Load</button>
+</form>
+
+<form method="POST">
+  <table border="1" cellpadding="5">
+    <tr><th>Item Name</th><th>Amount Wasted</th><th>Unit</th></tr>
+    {% for item in items %}
+    <tr>
+      <td>{{item[1]}}</td>
+      <td><input type="number" step="0.01" name="amount_{{item[0]}}" value="{{data[item[0]]}}"></td>
+      <td>{{item[2]}}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <button type="submit">Save Entry</button>
+</form>
+
+<hr>
+<h3>Previous Records</h3>
+<br><a href="/export">Download Excel</a><br>
+<a href="/admin">Admin login</a>
+</body>
+</html>
+
